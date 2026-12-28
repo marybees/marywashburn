@@ -9,8 +9,12 @@ const Navigation = () => {
 
     return(
         <header className="px-6 pt-8 pb-6 text-center">
-            <Link to="/" className="font-display italic font-extrabold text-4xl md:text-5xl">
-                Mary Washburn<span className="text-terracotta">.</span>
+            <Link to="/" className="inline-block">
+                <img
+                    src="/images/signature.png"
+                    alt="Mary Washburn"
+                    className="h-14 md:h-20 w-auto mx-auto"
+                />
             </Link>
             <nav className="flex justify-center gap-3 mt-4">
                 {links.map((link) => (
