@@ -2,13 +2,13 @@ import { Link, useParams } from "react-router-dom";
 import Footer from "./Footer";
 import Navigation from "./Navigation";
 import { Block, getPost } from "./posts";
-import { Label, Photo } from "./ui";
+import { Kicker, Photo } from "./ui";
 
 const renderBlock = (block: Block, index: number) => {
   switch (block.type) {
     case "h2":
       return (
-        <h2 key={index} className="font-display text-4xl leading-tight mt-12 mb-4">
+        <h2 key={index} className="font-display font-extrabold uppercase text-3xl md:text-4xl leading-none text-teal mt-12 mb-4">
           {block.text}
         </h2>
       );
@@ -23,7 +23,7 @@ const renderBlock = (block: Block, index: number) => {
     case "note":
       // A reminder for Mary to fill in before publishing.
       return (
-        <p key={index} className="bg-blush/60 italic px-5 py-4 rounded-2xl mb-6">
+        <p key={index} className="bg-blush/60 italic px-5 py-4 mb-6">
           {block.text}
         </p>
       );
@@ -43,30 +43,31 @@ const BlogPost = () => {
   return (
     <>
       <Navigation />
-      <main className="max-w-3xl mx-auto px-6 pt-12">
-        <Link
-          to="/blog"
-          className="uppercase tracking-[0.2em] text-xs font-medium hover:underline underline-offset-4"
-        >
-          ← All posts
-        </Link>
+      <main>
         {post ? (
-          <article className="mt-10">
-            <header className="text-center">
-              <Label className="text-terracotta">{post.category}</Label>
-              <h1 className="font-display uppercase text-5xl md:text-6xl leading-[1.05] mt-3">
-                {post.title}
-              </h1>
-              {post.date && <p className="text-sm mt-4">{post.date}</p>}
-            </header>
-            <Photo tone={post.tone} className="aspect-[16/9] mt-10" />
-            <div className="mt-12 text-lg leading-relaxed">
-              {post.body.map(renderBlock)}
+          <article>
+            <div className="max-w-5xl mx-auto px-6">
+              <Photo tone={post.tone} className="aspect-[16/9] md:aspect-[21/9]" />
+              <header className="relative -mt-20 mx-auto max-w-2xl bg-white px-6 py-6 md:px-10 text-center shadow-sm">
+                <Kicker className="text-lg">{post.category}</Kicker>
+                <h1 className="font-display font-extrabold uppercase text-4xl md:text-6xl leading-[0.95] mt-1">
+                  {post.title}
+                </h1>
+                {post.date && <p className="text-sm mt-3">{post.date}</p>}
+              </header>
             </div>
-            <p className="font-script text-3xl text-center mt-12">xo, Mary</p>
+            <div className="max-w-2xl mx-auto px-6 mt-12 text-lg leading-relaxed">
+              {post.body.map(renderBlock)}
+              <Link to="/blog" className="inline-block mt-6 font-display italic font-extrabold uppercase text-lg border-b-2 border-terracotta">
+                ← All posts
+              </Link>
+            </div>
           </article>
         ) : (
-          <p className="mt-10 text-lg">Sorry, I couldn't find that post.</p>
+          <div className="max-w-2xl mx-auto px-6 pt-8">
+            <p className="text-lg">Sorry, I couldn't find that post.</p>
+            <Link to="/blog" className="inline-block mt-6 font-display italic font-extrabold uppercase">← All posts</Link>
+          </div>
         )}
       </main>
       <Footer />

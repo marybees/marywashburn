@@ -11,14 +11,35 @@ export const toneBg: Record<Tone, string> = {
   terracotta: "bg-terracotta",
 };
 
-// A word or two set on a soft color block inside a headline.
-export const Highlight = ({
-  tone,
+// Big chunky headline with a soft offset shadow behind the letters.
+export const BigTitle = ({
   children,
+  className = "",
+  as: Tag = "h1",
 }: {
-  tone: Tone;
   children: ReactNode;
-}) => <span className={`${toneBg[tone]} px-2`}>{children}</span>;
+  className?: string;
+  as?: "h1" | "h2";
+}) => (
+  <Tag
+    className={`font-display font-extrabold uppercase leading-[0.92] [text-shadow:5px_5px_0_#bcdade] ${className}`}
+  >
+    {children}
+  </Tag>
+);
+
+// Small slanted label that sits above a title.
+export const Kicker = ({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) => (
+  <p className={`font-display italic font-bold uppercase tracking-wide text-terracotta ${className}`}>
+    {children}
+  </p>
+);
 
 // Stands in for one of Mary's photos until she adds her own.
 export const Photo = ({
@@ -30,67 +51,45 @@ export const Photo = ({
   label?: string;
   className?: string;
 }) => (
-  <div
-    className={`${toneBg[tone]} rounded-3xl flex items-center justify-center text-ink/60 text-sm ${className}`}
-  >
-    <span className="border border-ink/30 rounded-full px-4 py-1 bg-cream/60">
-      {label}
-    </span>
+  <div className={`${toneBg[tone]} flex items-center justify-center text-sm ${className}`}>
+    <span className="bg-white/80 px-3 py-1">{label}</span>
   </div>
 );
 
-// Small spaced capitals used for labels and categories.
-export const Label = ({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) => (
-  <p
-    className={`uppercase tracking-[0.2em] text-xs font-medium ${className}`}
-  >
-    {children}
-  </p>
-);
-
-// Outlined button-style link.
+// Rounded outline button.
 export const ButtonLink = ({ to, children }: { to: string; children: ReactNode }) => (
   <Link
     to={to}
-    className="inline-block border border-ink px-6 py-3 uppercase tracking-[0.2em] text-xs font-medium hover:bg-ink hover:text-cream transition-colors"
+    className="inline-block border-2 border-ink rounded-full px-7 py-2 font-display italic font-extrabold uppercase text-lg hover:bg-ink hover:text-cream transition-colors"
   >
     {children}
   </Link>
 );
 
-// A soft scalloped edge at the top of a colored band.
-export const Wave = ({ className = "" }: { className?: string }) => (
-  <svg
-    viewBox="0 0 1200 40"
-    preserveAspectRatio="none"
-    className={`block w-full h-6 md:h-10 ${className}`}
-    aria-hidden="true"
-  >
-    <path
-      fill="currentColor"
-      d="M0 40 V20 Q 50 0 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20 V40 Z"
-    />
-  </svg>
-);
-
-export const Rule = () => (
-  <hr className="border-0 border-t border-terracotta/40 max-w-xl mx-auto" />
-);
-
-// One post in a grid: photo, category, title and summary.
-export const PostCard = ({ post }: { post: Post }) => (
+// Big photo with the title in a white box overlapping its lower edge.
+export const FeatureCard = ({ post }: { post: Post }) => (
   <Link to={`/blog/${post.slug}`} className="group block">
-    <Photo tone={post.tone} className="aspect-[4/3]" />
-    <Label className="text-terracotta mt-5">{post.category}</Label>
-    <h3 className="font-display text-3xl leading-tight mt-2 group-hover:underline decoration-1 underline-offset-4">
-      {post.title}
-    </h3>
-    <p className="mt-2 text-ink/80">{post.summary}</p>
+    <Photo tone={post.tone} className="aspect-[16/9] md:aspect-[21/9]" />
+    <div className="relative -mt-16 mx-4 md:ml-10 md:mr-auto md:max-w-xl bg-white px-6 py-5 shadow-sm">
+      <Kicker>{post.category}</Kicker>
+      <h3 className="font-display font-extrabold text-3xl md:text-4xl leading-none mt-1 group-hover:text-teal">
+        {post.title}
+      </h3>
+      <p className="mt-3">{post.summary}</p>
+    </div>
+  </Link>
+);
+
+// One post as a row: square photo, then kicker, title and summary.
+export const PostRow = ({ post }: { post: Post }) => (
+  <Link to={`/blog/${post.slug}`} className="group grid grid-cols-[7rem_1fr] sm:grid-cols-[12rem_1fr] gap-5 sm:gap-8 items-center">
+    <Photo tone={post.tone} label="Photo" className="aspect-square" />
+    <div>
+      <Kicker className="text-sm">{post.category}</Kicker>
+      <h3 className="font-display font-bold text-2xl sm:text-3xl leading-none mt-1 text-teal group-hover:underline decoration-2 underline-offset-4">
+        {post.title}
+      </h3>
+      <p className="mt-2 hidden sm:block">{post.summary}</p>
+    </div>
   </Link>
 );
