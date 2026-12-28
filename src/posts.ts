@@ -74,8 +74,8 @@ export const posts: Post[] = [
     ],
   },
   {
-    slug: "best-agent-to-sell-things-in-your-home",
-    title: "The best agent to sell things in your home",
+    slug: "best-facebook-marketplace-agent",
+    title: "The best Facebook Marketplace agent",
     category: "Around the house",
     tone: "sage",
     summary:
