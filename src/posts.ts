@@ -108,6 +108,12 @@ export const posts: Post[] = [
         alt: "A Facebook Marketplace chat where someone asks to pick up a free standing desk, and my reply says it has been taken and thanks them for their interest.",
         caption: "Closing the loop with someone after the desk was taken.",
       },
+      {
+        type: "image",
+        src: "/images/marketplace-falls-through.png",
+        alt: "A Facebook Marketplace chat about a rug: a buyer offers $100, I reply that someone else offered full price and I'll let them know if it falls through, then I tell them it sold, and they thank me.",
+        caption: "Letting a buyer know someone was ahead of them, then closing the loop once the rug sold.",
+      },
       { type: "h2", text: "Bottom line" },
       { type: "p", text: "It still took quite a bit of work, and I still paid attention to how I replied to people so I could keep my options open. But using these agents together saved me so much time and cut my effort by about 75%. Muse is the one I'd use again." },
       { type: "note", text: "[Optional: add a before-and-after listing photo.]" },
