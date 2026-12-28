@@ -96,6 +96,12 @@ export const posts: Post[] = [
           "The last two days: Anything with no interest, I made free and cross-posted to Buy Nothing groups. Muse found the groups for me, and most of the time it could join them and post for me. We gave away a few items for free, and it handled all of that.",
         ],
       },
+      {
+        type: "image",
+        src: "/images/instinct-pickup-rundown.png",
+        alt: "Instinct listing one day's pickups with times, items and prices, then confirming it sent the full pickup rundown to my husband. Names are blurred.",
+        caption: "Instinct lining up a day's pickups and sending the rundown to my husband.",
+      },
       { type: "h2", text: "The slowest part: retailer links and pricing" },
       { type: "p", text: "Most of our furniture was less than three months old, so I had links to the items on the retailer sites and knew what we'd paid. I priced everything pretty competitively, since we needed to get rid of things fast." },
       { type: "p", text: "Getting the links was the clunky part. Every agent I tried got stuck when it had to log in to sites like Wayfair, Amazon and Walmart.com. So I logged in to my accounts by hand, downloaded the images, copied any specs I wanted, grabbed the links and pasted it all into my agent. I came up with the pricing mostly on my own, which was not ideal. That part took the most work." },
