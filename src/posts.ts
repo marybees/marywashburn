@@ -259,6 +259,45 @@ export const posts: Post[] = [
       { type: "p", text: "I want to use my own iCloud email, and Instinct is the clear winner there. I highly recommend it." },
     ],
   },
+  {
+    slug: "send-holiday-cards-with-ai-agent",
+    title: "How I sent holiday cards in 30 minutes with AI agents",
+    keyword: "send holiday cards with an AI agent",
+    description:
+      "Behind on holiday cards? I used Claude Duet and Instinct to send 50 photo cards, drop shipped before Christmas, in about 30 minutes. Here's how.",
+    category: "Family",
+    tone: "mustard",
+    summary:
+      "A week before Christmas, I sent 50 photo holiday cards with a thoughtful message in about 30 minutes, using Claude Duet, Instinct and Postable.",
+    body: [
+      {
+        type: "summary",
+        text: "Use AI agents for the research, the message and the address list, then drop ship with a card company. I sent 50 holiday cards in about 30 minutes for a little over $200.",
+      },
+      { type: "p", text: "I was super behind on holiday cards, which I think a lot of people are. About a week before Christmas, I needed to send them out very quickly." },
+      { type: "note", text: "[Photo: your finished holiday card.]" },
+      { type: "h2", text: "How to send holiday cards with an AI agent" },
+      { type: "h3", text: "1. Find a card company that drop ships" },
+      { type: "p", text: "I asked Claude Duet to look into holiday card companies that drop ship, and it gave me a list. I found Postable, which could drop ship with arrival before Christmas Eve." },
+      { type: "h3", text: "2. Pick a design and add photos" },
+      { type: "p", text: "This part got a little clunky. I tried both Instinct and Claude for finding a design I liked and uploading pictures." },
+      { type: "p", text: "I still had to go through my iPhone, pick the pictures I wanted, add them to an album and share them. I wanted an agent that could search through my photos for me, and I didn't find that anywhere. Maybe I'm missing something, but that part was slow." },
+      { type: "p", text: "The agent was able to use the browser to mock up a design. In the end I used Instinct for the design and uploaded the pictures I wanted into Instinct." },
+      { type: "note", text: "[Photo: the card design mock-up.]" },
+      { type: "h3", text: "3. Write the holiday message" },
+      { type: "p", text: "I used Claude Duet to draft a holiday message. I went back and forth on it a little, then pasted it into Instinct." },
+      { type: "h3", text: "4. Clean up your address list by voice" },
+      { type: "p", text: "My address list was an old Google Sheet. Claude is really great with the Google connector, so I had it connect to my Google Sheet and update it." },
+      { type: "p", text: "I had it read me 5 names at a time while I was working. I said whether to keep or remove each one, and it moved on. I got through the whole list just by talking, without really looking at anything, and ended up with 50 names." },
+      { type: "note", text: "[Photo: the cleaned-up address list, with names and addresses covered.]" },
+      { type: "h3", text: "5. Check pricing and drop ship" },
+      { type: "p", text: "Instinct took my spreadsheet very seamlessly. I went back and forth on pricing to see if it was much more expensive above or below 50 cards." },
+      { type: "p", text: "Then the cards were drop shipped through Postable. It cost me a little over $200 for 50 cards." },
+      { type: "h2", text: "Is it worth using an AI agent for holiday cards?" },
+      { type: "p", text: "Yes. It was a holiday card hack. In past years I would never have sent cards, because it would have been too late and I wouldn't have had the time." },
+      { type: "p", text: "This year I sent a thoughtful holiday message with photos, drop shipped, in about 30 minutes end to end." },
+    ],
+  },
 ];
 
 export const getPost = (slug: string | undefined) =>
