@@ -56,6 +56,26 @@ export const Photo = ({
   </div>
 );
 
+// A post's own photo, or a placeholder until it has one.
+export const PostImage = ({
+  post,
+  label,
+  className = "",
+}: {
+  post: Post;
+  label?: string;
+  className?: string;
+}) =>
+  post.image ? (
+    <img
+      src={post.image.src}
+      alt={post.image.alt}
+      className={`object-cover object-[center_60%] w-full ${className}`}
+    />
+  ) : (
+    <Photo tone={post.tone} label={label} className={className} />
+  );
+
 // Rounded outline button.
 export const ButtonLink = ({ to, children }: { to: string; children: ReactNode }) => (
   <Link
@@ -69,7 +89,7 @@ export const ButtonLink = ({ to, children }: { to: string; children: ReactNode }
 // Big photo with the title in a white box overlapping its lower edge.
 export const FeatureCard = ({ post }: { post: Post }) => (
   <Link to={`/blog/${post.slug}`} className="group block">
-    <Photo tone={post.tone} className="aspect-[16/9] md:aspect-[21/9]" />
+    <PostImage post={post} className="aspect-[16/9] md:aspect-[21/9]" />
     <div className="relative -mt-16 mx-4 md:ml-10 md:mr-auto md:max-w-xl bg-white px-6 py-5 shadow-sm">
       <Kicker>{post.category}</Kicker>
       <h3 className="font-display font-extrabold text-3xl md:text-4xl leading-none mt-1 group-hover:text-teal">
@@ -83,7 +103,7 @@ export const FeatureCard = ({ post }: { post: Post }) => (
 // One post as a row: square photo, then kicker, title and summary.
 export const PostRow = ({ post }: { post: Post }) => (
   <Link to={`/blog/${post.slug}`} className="group grid grid-cols-[7rem_1fr] sm:grid-cols-[12rem_1fr] gap-5 sm:gap-8 items-center">
-    <Photo tone={post.tone} label="Photo" className="aspect-square" />
+    <PostImage post={post} label="Photo" className="aspect-square" />
     <div>
       <Kicker className="text-sm">{post.category}</Kicker>
       <h3 className="font-display font-bold text-2xl sm:text-3xl leading-none mt-1 text-teal group-hover:underline decoration-2 underline-offset-4">

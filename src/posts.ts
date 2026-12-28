@@ -18,6 +18,7 @@ export type Post = {
   title: string;
   category: string;
   tone: Tone; // color of the photo placeholder until a real photo is added
+  image?: { src: string; alt: string }; // the post's main photo, when there is one
   summary: string;
   date?: string; // e.g. "2026-12-28"; left out until Mary picks one
   body: Block[];
@@ -29,6 +30,10 @@ export const posts: Post[] = [
     title: "The best agent to order Dunkin' coffee",
     category: "Errands",
     tone: "mustard",
+    image: {
+      src: "/images/dunkin-cup.jpg",
+      alt: "My Dunkin' coffee in the car, with a Mobile Walk In label for Mary W.",
+    },
     summary:
       "I tried three agents to order my Dunkin' coffee ahead of time. Only one got me all the way through checkout.",
     body: [
@@ -56,7 +61,7 @@ export const posts: Post[] = [
       },
       {
         type: "note",
-        text: "[Optional: add a screenshot of the order, or how long it took.]",
+        text: "[Optional: add how long it took.]",
       },
     ],
   },

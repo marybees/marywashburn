@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import Footer from "./Footer";
 import Navigation from "./Navigation";
 import { Block, getPost } from "./posts";
-import { Kicker, Photo } from "./ui";
+import { Kicker, PostImage } from "./ui";
 
 const renderBlock = (block: Block, index: number) => {
   switch (block.type) {
@@ -47,7 +47,7 @@ const BlogPost = () => {
         {post ? (
           <article>
             <div className="max-w-5xl mx-auto px-6">
-              <Photo tone={post.tone} className="aspect-[16/9] md:aspect-[21/9]" />
+              <PostImage post={post} className="aspect-[4/3] md:aspect-[16/9]" />
               <header className="relative -mt-20 mx-auto max-w-2xl bg-white px-6 py-6 md:px-10 text-center shadow-sm">
                 <Kicker className="text-lg">{post.category}</Kicker>
                 <h1 className="font-display font-extrabold uppercase text-4xl md:text-6xl leading-[0.95] mt-1">
