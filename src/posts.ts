@@ -298,6 +298,34 @@ export const posts: Post[] = [
       { type: "p", text: "This year I sent a thoughtful holiday message with photos, drop shipped, in about 30 minutes end to end." },
     ],
   },
+  {
+    slug: "ai-agent-find-kids-activities",
+    title: "How I used an AI agent to find activities for my daughter",
+    keyword: "AI agent to find kids activities",
+    description:
+      "I used Instinct, an AI agent, to research local arts and sports activities for my daughter, then shared the list with my husband's agent to pick one together.",
+    category: "Family",
+    tone: "sage",
+    summary:
+      "I talked to Instinct, and it researched arts and sports activities nearby for my daughter, then sent the list to my husband to review.",
+    body: [
+      {
+        type: "summary",
+        text: "Instinct. I just talked to it, and it found arts and sports activities in our area for my daughter, then shared the list with my husband's Instinct so we could sign up together.",
+      },
+      { type: "p", text: "I wanted to find activities in our area to get my daughter some socialization. That meant a bunch of research on different arts and sports programs she could get involved in." },
+      { type: "note", text: "[Photo: the activity list in Instinct, with program names and places covered.]" },
+      { type: "h2", text: "How I used an AI agent to find kids activities" },
+      { type: "ol", items: [
+        "Talk instead of type: I hit record and just talked to my Instinct about what I was looking for.",
+        "Let it do the research: it researched arts and sports activities in our area and came back with a good list.",
+        "Share it with your partner: it sent the ideas to my husband's Instinct so he could review them.",
+        "Sign up together: then we could pick a program and sign up together.",
+      ] },
+      { type: "h2", text: "Why it's worth it" },
+      { type: "p", text: "This would have taken me a ton of time Googling and going back and forth. With Instinct, it was really easy." },
+    ],
+  },
 ];
 
 export const getPost = (slug: string | undefined) =>
