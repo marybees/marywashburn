@@ -326,6 +326,43 @@ export const posts: Post[] = [
       { type: "p", text: "This would have taken me a ton of time Googling and going back and forth. With Instinct, it was really easy." },
     ],
   },
+  {
+    slug: "ai-agent-care-coordination-medically-complex-child",
+    title: "How I use AI agents to manage care paperwork for my medically complex son",
+    keyword: "AI agent for care coordination",
+    description:
+      "How I use Claude Duet and Instinct to keep my medically complex son's paperwork, deadlines and messages in one coordinated care plan.",
+    category: "Family",
+    tone: "blush",
+    summary:
+      "Claude Duet pulled my son's care paperwork into one coordinated care plan with a checklist and reminders, and Instinct sent my messages from my iCloud email.",
+    body: [
+      {
+        type: "summary",
+        text: "Claude Duet for the coordinated care plan, checklist and drafts, and Instinct for sending from my iCloud email and setting iPhone reminders.",
+      },
+      { type: "p", text: "My son is considered medically complex. There are a lot of programs he can use, but I just don't have the time to do all the paperwork." },
+      { type: "p", text: "With the new year coming, I didn't want to miss any deadlines, so I used AI agents to catch up on paperwork I'd been putting off." },
+      { type: "h2", text: "How I use AI agents for care coordination" },
+      { type: "h3", text: "1. Pull everything into one care plan" },
+      { type: "p", text: "It was still pretty piecemeal, but I forwarded a lot of my emails. Claude does a great job of pulling documents together, and it created a coordinated care plan." },
+      { type: "p", text: "Now I go back to it every time I have a question about anything related to my son's medical care." },
+      { type: "image", src: "/images/care-plan-channel.png", alt: "My Claude Duet channel for my son's care support: people, forms and next steps in one place, with his name blurred", caption: "My son's care channel in Claude Duet, with his name blurred." },
+      { type: "h3", text: "2. Keep a checklist and deadline reminders" },
+      { type: "p", text: "It helped me keep the checklist, kept me on task, and sent me reminders of when to look into things based on the different deadlines." },
+      { type: "h3", text: "3. Draft messages to the care team" },
+      { type: "p", text: "The tricky part was that I needed to log in to his patient portal myself to get some findings from recent doctor's appointments to share with his service coordinator." },
+      { type: "p", text: "But drafting the messages was really easy." },
+      { type: "h3", text: "4. Send from iCloud email with Instinct" },
+      { type: "p", text: "I couldn't connect Claude to my iCloud email, so it definitely would have been better to use Instinct for this part." },
+      { type: "p", text: "Once the emails were drafted, I copied them and pasted them into Instinct, since Instinct has access to my iCloud email. It sent them to his service coordinator to keep her up to date." },
+      { type: "h3", text: "5. Get reminders on your iPhone lock screen" },
+      { type: "p", text: "Instinct was also great at creating reminders in my iPhone Reminders app. Instead of a badge from an app, they show up as lock screen reminders of the things I said I wanted to follow up on." },
+      { type: "note", text: "[Photo: an iPhone lock screen reminder, with details covered.]" },
+      { type: "h2", text: "Is an AI agent worth it for managing a child's care?" },
+      { type: "p", text: "I'm still discovering what's available to me, but I've been pleased to have one coordinated place to manage my son's medical care." },
+    ],
+  },
 ];
 
 export const getPost = (slug: string | undefined) =>
