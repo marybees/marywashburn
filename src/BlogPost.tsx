@@ -20,6 +20,25 @@ const renderBlock = (block: Block, index: number) => {
           ))}
         </ul>
       );
+    case "ol":
+      return (
+        <ol key={index} className="list-decimal marker:text-terracotta marker:font-bold pl-6 space-y-4 mb-6">
+          {block.items.map((item) => {
+            const cut = item.indexOf(": ");
+            return (
+              <li key={item}>
+                {cut > 0 && cut < 40 ? (
+                  <>
+                    <strong>{item.slice(0, cut)}:</strong> {item.slice(cut + 2)}
+                  </>
+                ) : (
+                  item
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      );
     case "note":
       // A reminder for Mary to fill in before publishing.
       return (

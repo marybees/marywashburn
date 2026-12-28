@@ -9,6 +9,7 @@ export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] }
+  | { type: "ol"; items: string[] } // numbered steps; text before the first ": " shows in bold
   | { type: "note"; text: string }
   | { type: "image"; src: string; alt: string; caption?: string };
 
@@ -78,56 +79,32 @@ export const posts: Post[] = [
     category: "Around the house",
     tone: "sage",
     summary:
-      "I sold two apartments full of furniture with help from agents. Muse made it about 75% less work.",
+      "I sold two apartments full of furniture with a few AI agents working together. Muse did most of the work and cut my effort by about 75%.",
     body: [
+      { type: "p", text: "The best agent I've found for selling things in your home, or just getting rid of them, is Muse. Muse is owned by Meta, so it connects directly to Facebook Marketplace." },
+      { type: "p", text: "My husband and I were in San Francisco for three months for his work. We bought lots of inexpensive furniture, knowing we'd need to sell all of it at the end. I had to sell everything before our flight on a Friday, so I started a week ahead. In the end I sold two apartments full of furniture, using a few different agents and piecing them together." },
+      { type: "note", text: "[Optional: add roughly how many items you sold.]" },
+      { type: "h2", text: "How I pieced the agents together" },
       {
-        type: "p",
-        text: "The best agent I've found for selling things in your home, or just getting rid of them, is Muse. Muse is owned by Meta, so it connects directly to Facebook Marketplace.",
-      },
-      {
-        type: "p",
-        text: "I used it to sell two apartments full of furniture. It still took work, but it was by far the best experience I had.",
-      },
-      {
-        type: "note",
-        text: "[Optional: add a line on why you were selling, and roughly how many items.]",
-      },
-      { type: "h2", text: "How I made the listings" },
-      {
-        type: "p",
-        text: "I used a blend of Claude Duet and Muse to create the postings. At first I used the Canva connector inside Claude to mock up images. Then I realized Muse actually does this pretty well itself. It made my photos look more professional.",
-      },
-      {
-        type: "p",
-        text: "Once I gave Muse access, it posted the listings on my behalf and edited them when I needed changes.",
-      },
-      { type: "h2", text: "Handling messages" },
-      {
-        type: "p",
-        text: "Muse managed communications really easily. I still had to pay attention, because I wanted to be thoughtful about how I responded to people and keep my options open.",
-      },
-      {
-        type: "p",
-        text: "It also helped me close the loop with everybody who had reached out about an item.",
+        type: "ol",
+        items: [
+          "Descriptions: I wrote all my descriptions mainly with Claude Duet, then pasted them into Muse. Muse could have written them itself. I was testing what works best, and I'd never used Muse for writing before. You could probably skip that step and do everything in Muse.",
+          "Photos and listings: At first I used the Canva connector inside Claude to mock up images. Then I realized Muse does this pretty well itself. It made my photos look more professional, and once I gave it access, it posted and edited the listings for me.",
+          "Tracking: I connected Muse to a Google Sheet that tracked everything. I shared the sheet with my husband so he could see what had sold, and I could see how much I'd made to date.",
+          "Morning check-ins: Every morning I'd chat with Muse, or talk to it by voice, to see who was picking up that day and what was left. I'd ask it to quantify any interest and recommend items to lower in price, describe differently, or give more detail or better pictures. Some of my first posts didn't have great pictures, so I iterated every day to build interest.",
+          "Pickups: I copied the pickup details from my Facebook Marketplace chats and used Muse to help split the work with my husband. Then I used Instinct to add the pickups to his calendar and mine, so we could work around overlaps and our work calendars, since we both work from home.",
+          "The last two days: Anything with no interest, I made free and cross-posted to Buy Nothing groups. Muse found the groups for me, and most of the time it could join them and post for me. We gave away a few items for free, and it handled all of that.",
+        ],
       },
       { type: "h2", text: "The slowest part: retailer links and pricing" },
-      {
-        type: "p",
-        text: "Most of what I was selling was relatively new, so I wanted to include links to the actual items on the retailer's site, like Wayfair, Amazon and Walmart.com.",
-      },
-      {
-        type: "p",
-        text: "Every agent I tried got stuck when it had to log in to those sites. So I did that part by hand: downloading the images from the retailer, copying any specs I wanted in the description, grabbing the links, and pasting it all into my agent. Coming up with prices based on those links was probably the slowest part of the whole process.",
-      },
+      { type: "p", text: "Most of our furniture was less than three months old, so I had links to the items on the retailer sites and knew what we'd paid. I priced everything pretty competitively, since we needed to get rid of things fast." },
+      { type: "p", text: "Getting the links was the clunky part. Every agent I tried got stuck when it had to log in to sites like Wayfair, Amazon and Walmart.com. So I logged in to my accounts by hand, downloaded the images, copied any specs I wanted, grabbed the links and pasted it all into my agent. I came up with the pricing mostly on my own, which was not ideal. That part took the most work." },
+      { type: "h2", text: "How it made me a better seller" },
+      { type: "p", text: "When you're bombarded with messages, it's hard to find time to respond. With Muse I could reply to people in bulk with the same update, like: \u201cSomeone is tentatively scheduled to pick this up at noon, but if it falls through, I'll let you know.\u201d Updates like that also closed off the conversation, so I didn't have to follow up afterward." },
+      { type: "p", text: "After an item sold, I'd ask Muse to let everyone who had been interested know it was no longer available, then take the listing down. It did the same in the Buy Nothing groups. It tied up loose ends I wouldn't have bothered with if I were doing everything by hand." },
       { type: "h2", text: "Bottom line" },
-      {
-        type: "p",
-        text: "Selling still took quite a bit of work. But Muse cut my effort by about 75%, and it's the agent I'd use again.",
-      },
-      {
-        type: "note",
-        text: "[Optional: add a before-and-after listing photo.]",
-      },
+      { type: "p", text: "It still took quite a bit of work, and I still paid attention to how I replied to people so I could keep my options open. But using these agents together saved me so much time and cut my effort by about 75%. Muse is the one I'd use again." },
+      { type: "note", text: "[Optional: add a before-and-after listing photo.]" },
     ],
   },
 ];
