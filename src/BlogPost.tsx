@@ -1,11 +1,38 @@
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import Footer from "./Footer";
 import Navigation from "./Navigation";
-import { Block, getPost } from "./posts";
+import { Block, getPost, Post } from "./posts";
 import { Kicker, PostImage } from "./ui";
+
+// Sets the page title and search description for a post.
+const setMeta = (post: Post | undefined) => {
+  document.title = post ? `${post.title} | Mary Washburn` : "Post not found | Mary Washburn";
+  if (!post) return;
+  let tag = document.querySelector('meta[name="description"]');
+  if (!tag) {
+    tag = document.createElement("meta");
+    tag.setAttribute("name", "description");
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute("content", post.description);
+};
 
 const renderBlock = (block: Block, index: number) => {
   switch (block.type) {
+    case "summary":
+      return (
+        <div key={index} className="bg-white border-l-4 border-terracotta px-5 py-4 mb-8">
+          <p className="font-display italic font-extrabold uppercase text-terracotta">The short answer</p>
+          <p className="mt-1">{block.text}</p>
+        </div>
+      );
+    case "h3":
+      return (
+        <h3 key={index} className="font-display font-extrabold text-2xl md:text-3xl leading-tight mt-10 mb-3">
+          {block.text}
+        </h3>
+      );
     case "h2":
       return (
         <h2 key={index} className="font-display font-extrabold uppercase text-3xl md:text-4xl leading-none text-teal mt-12 mb-4">
@@ -67,6 +94,10 @@ const renderBlock = (block: Block, index: number) => {
 const BlogPost = () => {
   const { slug } = useParams();
   const post = getPost(slug);
+
+  useEffect(() => {
+    setMeta(post);
+  }, [post]);
 
   return (
     <>

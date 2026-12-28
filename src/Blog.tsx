@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Footer from "./Footer";
 import Navigation from "./Navigation";
 import { posts } from "./posts";
@@ -5,6 +6,10 @@ import { BigTitle, Kicker, PostRow } from "./ui";
 
 const Blog = () => {
   const categories = Array.from(new Set(posts.map((post) => post.category)));
+
+  useEffect(() => {
+    document.title = "Blog: AI agents for everyday mom life | Mary Washburn";
+  }, []);
 
   return (
     <>
