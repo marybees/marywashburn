@@ -2,6 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
+import Blog from './Blog';
+import BlogPost from './BlogPost';
 import {
   createBrowserRouter,
   RouterProvider,
@@ -23,6 +25,14 @@ const router = createBrowserRouter([
   {
     path: "projects",
     element: <App />
+  },
+  {
+    path: "blog",
+    element: <Blog />
+  },
+  {
+    path: "blog/:slug",
+    element: <BlogPost />
   }
 ]);
 

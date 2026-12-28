@@ -6,17 +6,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'light-gray': '#f7f7f9',
-        'gray': '#e2e2e2',
-        'dark-gray': '#c5c3c6',
-        'blue': '#d9eef1',
-        'green': '#9dbdb2',
-        'pink': '#e9dddf',
-        'dark-blue': '#8bbec8',
+        'cream': '#f3f8f7', // page background: a pale, cool mint
+        'ink': '#1d4a37', // deep green for text
+        'blush': '#f7c6da',
+        'terracotta': '#e8559a', // hot pink accent
+        'mustard': '#f4c64f',
+        'sage': '#9fcbb6',
+        'dusty': '#bcdade',
+        'teal': '#2c6a7d',
       },
-      backgroundImage: {
-        'hero-pattern': "url('/public/images/hero-background.svg')"
-      }
+      fontFamily: {
+        display: ['"Barlow Condensed"', 'Impact', 'sans-serif'],
+        sans: ['Barlow', 'system-ui', 'sans-serif'],
+      },
     },
   },
   plugins: [],
