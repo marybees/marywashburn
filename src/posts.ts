@@ -11,9 +11,13 @@ export type Block =
   | { type: "ul"; items: string[] }
   | { type: "note"; text: string };
 
+export type Tone = "blush" | "mustard" | "sage" | "dusty" | "terracotta";
+
 export type Post = {
   slug: string;
   title: string;
+  category: string;
+  tone: Tone; // color of the photo placeholder until a real photo is added
   summary: string;
   date?: string; // e.g. "2026-12-28"; left out until Mary picks one
   body: Block[];
@@ -23,6 +27,8 @@ export const posts: Post[] = [
   {
     slug: "best-agent-to-order-dunkin",
     title: "The best agent to order Dunkin' coffee",
+    category: "Errands",
+    tone: "mustard",
     summary:
       "I tried three agents to order my Dunkin' coffee ahead of time. Only one got me all the way through checkout.",
     body: [
@@ -57,6 +63,8 @@ export const posts: Post[] = [
   {
     slug: "best-agent-to-sell-things-in-your-home",
     title: "The best agent to sell things in your home",
+    category: "Around the house",
+    tone: "sage",
     summary:
       "I sold two apartments full of furniture with help from agents. Muse made it about 75% less work.",
     body: [
