@@ -6,18 +6,18 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'cream': '#fbf5ee',
-        'ink': '#2e2724',
-        'blush': '#eab7b0',
-        'terracotta': '#c97a5d',
-        'mustard': '#e6bb63',
-        'sage': '#a3b79b',
-        'dusty': '#a9c7d0',
+        'cream': '#fffaf6',
+        'ink': '#2b2a28',
+        'blush': '#f4c8b4',
+        'terracotta': '#d0704e',
+        'mustard': '#d9a73e',
+        'sage': '#6f8b51',
+        'dusty': '#6f8cb9',
       },
       fontFamily: {
-        display: ['"Instrument Serif"', 'Georgia', 'serif'],
-        script: ['Caveat', 'cursive'],
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        display: ['Fraunces', 'Georgia', 'serif'],
+        script: ['"Pinyon Script"', 'cursive'],
+        sans: ['Jost', 'system-ui', 'sans-serif'],
       },
     },
   },

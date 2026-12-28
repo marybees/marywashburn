@@ -8,26 +8,27 @@ const links = [
 const Navigation = () => {
 
     return(
-        <header className="px-4 pt-4">
-            <nav className="max-w-6xl mx-auto bg-blush rounded-full flex items-center justify-between px-6 py-3">
-                <Link to="/" className="font-display text-2xl uppercase tracking-wide">
-                    Mary Washburn
+        <header className="bg-cream border-b border-ink/10">
+            <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col items-center gap-3">
+                <Link to="/" className="text-center">
+                    <span className="block font-display text-3xl md:text-4xl font-light">Mary Washburn</span>
+                    <span className="block font-script text-2xl text-terracotta -mt-1">notes from a mom of two</span>
                 </Link>
-                <div className="flex gap-6">
+                <nav className="flex gap-8">
                     {links.map((link) => (
                         <NavLink
                             key={link.to}
                             to={link.to}
                             end
                             className={({ isActive }) =>
-                                `uppercase tracking-[0.2em] text-xs font-medium ${isActive ? "underline underline-offset-4" : "hover:underline underline-offset-4"}`
+                                `uppercase tracking-[0.25em] text-xs font-medium pb-1 border-b ${isActive ? "border-ink" : "border-transparent hover:border-ink"}`
                             }
                         >
                             {link.label}
                         </NavLink>
                     ))}
-                </div>
-            </nav>
+                </nav>
+            </div>
         </header>
     )
 }

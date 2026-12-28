@@ -11,15 +11,6 @@ export const toneBg: Record<Tone, string> = {
   terracotta: "bg-terracotta",
 };
 
-// A word or two set on a soft color block inside a headline.
-export const Highlight = ({
-  tone,
-  children,
-}: {
-  tone: Tone;
-  children: ReactNode;
-}) => <span className={`${toneBg[tone]} px-2`}>{children}</span>;
-
 // Stands in for one of Mary's photos until she adds her own.
 export const Photo = ({
   tone,
@@ -31,11 +22,9 @@ export const Photo = ({
   className?: string;
 }) => (
   <div
-    className={`${toneBg[tone]} rounded-3xl flex items-center justify-center text-ink/60 text-sm ${className}`}
+    className={`${toneBg[tone]} rounded-lg flex items-center justify-center text-sm ${className}`}
   >
-    <span className="border border-ink/30 rounded-full px-4 py-1 bg-cream/60">
-      {label}
-    </span>
+    <span className="bg-cream/80 rounded px-3 py-1">{label}</span>
   </div>
 );
 
@@ -47,18 +36,16 @@ export const Label = ({
   children: ReactNode;
   className?: string;
 }) => (
-  <p
-    className={`uppercase tracking-[0.2em] text-xs font-medium ${className}`}
-  >
+  <p className={`uppercase tracking-[0.25em] text-xs font-medium ${className}`}>
     {children}
   </p>
 );
 
-// Outlined button-style link.
+// Filled button with an offset mustard edge.
 export const ButtonLink = ({ to, children }: { to: string; children: ReactNode }) => (
   <Link
     to={to}
-    className="inline-block border border-ink px-6 py-3 uppercase tracking-[0.2em] text-xs font-medium hover:bg-ink hover:text-cream transition-colors"
+    className="inline-block bg-terracotta text-cream px-7 py-3 uppercase tracking-[0.25em] text-xs font-medium shadow-[5px_5px_0_#d9a73e] hover:shadow-[2px_2px_0_#d9a73e] hover:translate-x-[3px] hover:translate-y-[3px] transition"
   >
     {children}
   </Link>
@@ -79,18 +66,39 @@ export const Wave = ({ className = "" }: { className?: string }) => (
   </svg>
 );
 
-export const Rule = () => (
-  <hr className="border-0 border-t border-terracotta/40 max-w-xl mx-auto" />
+// An organic shape for decoration.
+export const Blob = ({ className = "" }: { className?: string }) => (
+  <svg viewBox="0 0 200 200" className={className} aria-hidden="true">
+    <path
+      fill="currentColor"
+      d="M44 -60C57 -50 67 -36 72 -20C77 -4 77 13 70 28C63 43 49 56 33 63C17 70 -1 71 -19 67C-37 63 -55 54 -65 39C-75 24 -77 3 -71 -15C-65 -33 -51 -48 -35 -58C-19 -68 -1 -73 15 -72C31 -71 31 -70 44 -60Z"
+      transform="translate(100 100)"
+    />
+  </svg>
 );
 
 // One post in a grid: photo, category, title and summary.
 export const PostCard = ({ post }: { post: Post }) => (
-  <Link to={`/blog/${post.slug}`} className="group block">
-    <Photo tone={post.tone} className="aspect-[4/3]" />
+  <Link to={`/blog/${post.slug}`} className="group block text-center">
+    <Photo tone={post.tone} className="aspect-[4/5]" />
     <Label className="text-terracotta mt-5">{post.category}</Label>
-    <h3 className="font-display text-3xl leading-tight mt-2 group-hover:underline decoration-1 underline-offset-4">
+    <h3 className="font-display text-2xl leading-snug mt-2 group-hover:italic">
       {post.title}
     </h3>
-    <p className="mt-2 text-ink/80">{post.summary}</p>
+  </Link>
+);
+
+// One post as a row: photo on the left, words on the right.
+export const PostRow = ({ post }: { post: Post }) => (
+  <Link to={`/blog/${post.slug}`} className="group grid sm:grid-cols-[2fr_3fr] gap-6 sm:gap-10 items-center">
+    <Photo tone={post.tone} className="aspect-[4/3]" />
+    <div>
+      <Label className="text-terracotta">{post.category}</Label>
+      <h2 className="font-display text-3xl md:text-4xl leading-tight mt-2 group-hover:italic">
+        {post.title}
+      </h2>
+      <p className="mt-3 text-lg text-ink/80">{post.summary}</p>
+      <p className="mt-4 uppercase tracking-[0.25em] text-xs font-medium">Read the post →</p>
+    </div>
   </Link>
 );

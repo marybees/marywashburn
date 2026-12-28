@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Footer from "./Footer";
 import Navigation from "./Navigation";
 import { posts } from "./posts";
-import { ButtonLink, Highlight, Label, Photo, PostCard, Rule, Wave } from "./ui";
+import { Blob, ButtonLink, Label, Photo, PostCard, Wave } from "./ui";
 
 // The homepage.
 const App = () => {
@@ -11,85 +11,76 @@ const App = () => {
     <>
       <Navigation />
       <main>
-        {/* Hero: photo on one side, headline on the other */}
-        <section className="max-w-6xl mx-auto px-6 pt-10 md:pt-16 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-          <div className="relative">
-            <div className="absolute -left-10 -bottom-10 w-40 h-40 md:w-56 md:h-56 rounded-full bg-blush" aria-hidden="true" />
-            <div className="absolute -right-6 -top-6 w-24 h-24 rounded-[45%_55%_60%_40%] bg-mustard/70" aria-hidden="true" />
-            <Photo tone="dusty" className="relative aspect-[4/5]" />
-          </div>
-          <div className="text-center md:text-left">
-            <p className="font-script text-3xl md:text-4xl">Hi, I'm Mary.</p>
-            <h1 className="font-display uppercase text-5xl md:text-7xl leading-[1.02] mt-2">
-              AI agents for <Highlight tone="blush">real</Highlight> mom <Highlight tone="mustard">life</Highlight>
-            </h1>
-            <p className="text-lg md:text-xl mt-6 max-w-md mx-auto md:mx-0">
-              I'm a mom of two, testing AI agents on the everyday stuff. Here's what I tried, and how it went.
-            </p>
-            <div className="mt-8">
-              <ButtonLink to="/blog">Read the blog</ButtonLink>
+        {/* Hero: a peach band with words on the left and a photo collage on the right */}
+        <section className="bg-blush overflow-hidden">
+          <div className="max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <Label>A blog by Mary Washburn</Label>
+              <h1 className="font-display font-light text-5xl md:text-6xl leading-[1.05] mt-4">
+                Testing AI agents on <em>everyday</em> mom life
+              </h1>
+              <p className="text-lg mt-6 max-w-md">
+                I'm a mom of two. Here's what I tried, and how it went.
+              </p>
+              <div className="mt-9">
+                <ButtonLink to="/blog">Read the blog</ButtonLink>
+              </div>
+            </div>
+            <div className="relative h-80 md:h-[26rem]">
+              <Blob className="absolute -right-10 -bottom-16 w-72 text-mustard" />
+              <Photo tone="dusty" className="absolute left-0 top-6 w-[46%] aspect-[3/4] -rotate-6 shadow-lg" />
+              <Photo tone="terracotta" label="Photo" className="absolute right-4 top-0 w-[42%] aspect-[3/4] rotate-3 shadow-lg" />
+              <Photo tone="sage" label="Photo" className="absolute left-[28%] bottom-0 w-[40%] aspect-square rotate-2 shadow-lg" />
             </div>
           </div>
         </section>
 
-        {/* Short statement between thin rules */}
-        <section className="px-6 py-20 md:py-28">
-          <Rule />
-          <div className="text-center max-w-2xl mx-auto py-14">
-            <h2 className="font-display uppercase text-4xl md:text-6xl leading-[1.05]">
-              What <Highlight tone="dusty">actually</Highlight> works
-            </h2>
-            <p className="text-lg mt-5">
-              Simple notes on which agents got the job done, and which ones got stuck.
-            </p>
-          </div>
-          <Rule />
-        </section>
-
         {/* Latest posts */}
-        <section className="max-w-6xl mx-auto px-6">
-          <div className="flex items-baseline justify-between mb-8">
-            <Label>Latest from the blog</Label>
-            <Link to="/blog" className="uppercase tracking-[0.2em] text-xs font-medium hover:underline underline-offset-4">
-              View all →
-            </Link>
+        <section className="max-w-6xl mx-auto px-6 pt-20">
+          <div className="text-center">
+            <p className="font-script text-3xl text-terracotta">fresh on the blog</p>
+            <h2 className="font-display font-light text-4xl md:text-5xl mt-1">What actually works</h2>
           </div>
-          <div className="grid sm:grid-cols-2 gap-10">
-            {posts.slice(0, 4).map((post) => (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 mt-12">
+            {posts.slice(0, 3).map((post) => (
               <PostCard key={post.slug} post={post} />
             ))}
           </div>
+          <div className="text-center mt-12">
+            <Link to="/blog" className="uppercase tracking-[0.25em] text-xs font-medium border-b border-ink pb-1">
+              View all posts
+            </Link>
+          </div>
         </section>
 
-        {/* Welcome block */}
+        {/* Welcome block: two color panels side by side */}
         <section className="mt-24">
-          <Wave className="text-sage" />
-          <div className="bg-sage">
-            <div className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-              <div className="bg-cream p-3 rounded-[2rem] rotate-[-2deg] max-w-sm mx-auto w-full">
-                <Photo tone="blush" label="Your photo here" className="aspect-square" />
+          <div className="grid md:grid-cols-2">
+            <div className="bg-dusty">
+              <Wave className="text-cream rotate-180" />
+              <div className="px-6 py-14 flex justify-center">
+                <div className="border-4 border-mustard rounded-xl p-2 w-full max-w-xs">
+                  <Photo tone="blush" className="aspect-[4/5]" />
+                </div>
               </div>
-              <div>
-                <p className="font-script text-3xl">Welcome</p>
-                <h2 className="font-display text-5xl leading-[1.05] mt-1">Hi, I'm Mary</h2>
-                <p className="text-lg mt-4 max-w-md">
+            </div>
+            <div className="bg-sage text-cream">
+              <Wave className="text-cream rotate-180" />
+              <div className="px-6 md:px-14 py-14 max-w-lg">
+                <p className="font-script text-4xl">Welcome</p>
+                <h2 className="font-display font-light text-4xl md:text-5xl leading-tight mt-1">Hi, I'm Mary</h2>
+                <p className="text-lg mt-4">
                   Mom of two. I'm figuring out where AI agents can take real work off my plate at home, and sharing what I learn along the way.
                 </p>
-                <ul className="mt-8 max-w-md divide-y divide-ink/20 border-y border-ink/20">
-                  {posts.map((post) => (
-                    <li key={post.slug}>
-                      <Link to={`/blog/${post.slug}`} className="flex justify-between gap-4 py-3 hover:underline underline-offset-4">
-                        <span>{post.title}</span>
-                        <span aria-hidden="true">→</span>
+                <ul className="mt-8 border-t border-cream/40">
+                  {[...posts.map((post) => ({ to: `/blog/${post.slug}`, label: post.title })), { to: "/blog", label: "All posts" }].map((link) => (
+                    <li key={link.to} className="border-b border-cream/40">
+                      <Link to={link.to} className="flex justify-between gap-4 py-3 hover:italic">
+                        <span>{link.label}</span>
+                        <span aria-hidden="true">▸</span>
                       </Link>
                     </li>
                   ))}
-                  <li>
-                    <Link to="/blog" className="flex justify-between gap-4 py-3 hover:underline underline-offset-4">
-                      <span>All posts</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  </li>
                 </ul>
               </div>
             </div>
