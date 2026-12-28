@@ -9,7 +9,8 @@ export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] }
-  | { type: "note"; text: string };
+  | { type: "note"; text: string }
+  | { type: "image"; src: string; alt: string; caption?: string };
 
 export type Tone = "blush" | "mustard" | "sage" | "dusty" | "terracotta";
 
@@ -58,6 +59,12 @@ export const posts: Post[] = [
       {
         type: "p",
         text: "Instinct was the only one that got me to a finished order. It was pretty seamless.",
+      },
+      {
+        type: "image",
+        src: "/images/instinct-order-confirmation.png",
+        alt: "Instinct's text saying my latte would be ready at 11:55, with Dunkin's pickup confirmation page.",
+        caption: "Instinct's text confirming my coffee order.",
       },
       {
         type: "note",

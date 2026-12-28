@@ -27,6 +27,15 @@ const renderBlock = (block: Block, index: number) => {
           {block.text}
         </p>
       );
+    case "image":
+      return (
+        <figure key={index} className="my-8">
+          <img src={block.src} alt={block.alt} className="w-full max-w-md mx-auto shadow-sm" />
+          {block.caption && (
+            <figcaption className="text-center text-base mt-3 italic">{block.caption}</figcaption>
+          )}
+        </figure>
+      );
     default:
       return (
         <p key={index} className="mb-6">
