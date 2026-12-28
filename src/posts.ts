@@ -98,6 +98,12 @@ export const posts: Post[] = [
       },
       {
         type: "image",
+        src: "/images/claude-duet-listing-draft.png",
+        alt: "A listing draft I wrote with Claude Duet for a kids' twin bed, with the price, a photo check and the description with the retailer link.",
+        caption: "A listing I drafted in Claude Duet before pasting it into Muse.",
+      },
+      {
+        type: "image",
         src: "/images/instinct-pickup-rundown.png",
         alt: "Instinct listing one day's pickups with times, items and prices, then confirming it sent the full pickup rundown to my husband. Names are blurred.",
         caption: "Instinct lining up a day's pickups and sending the rundown to my husband.",
