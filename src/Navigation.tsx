@@ -11,9 +11,9 @@ const Navigation = () => {
         <header className="px-6 pt-8 pb-6 text-center">
             <Link to="/" className="inline-block">
                 <img
-                    src="/images/signature.png"
+                    src="/images/logo.png"
                     alt="Mary Washburn"
-                    className="h-14 md:h-20 w-auto mx-auto"
+                    className="h-24 md:h-32 w-auto mx-auto"
                 />
             </Link>
             <nav className="flex justify-center gap-3 mt-4">
