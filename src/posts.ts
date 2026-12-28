@@ -102,6 +102,12 @@ export const posts: Post[] = [
       { type: "h2", text: "How it made me a better seller" },
       { type: "p", text: "When you're bombarded with messages, it's hard to find time to respond. With Muse I could reply to people in bulk with the same update, like: \u201cSomeone is tentatively scheduled to pick this up at noon, but if it falls through, I'll let you know.\u201d Updates like that also closed off the conversation, so I didn't have to follow up afterward." },
       { type: "p", text: "After an item sold, I'd ask Muse to let everyone who had been interested know it was no longer available, then take the listing down. It did the same in the Buy Nothing groups. It tied up loose ends I wouldn't have bothered with if I were doing everything by hand." },
+      {
+        type: "image",
+        src: "/images/marketplace-closing-the-loop.png",
+        alt: "A Facebook Marketplace chat where someone asks to pick up a free standing desk, and my reply says it has been taken and thanks them for their interest.",
+        caption: "Closing the loop with someone after the desk was taken.",
+      },
       { type: "h2", text: "Bottom line" },
       { type: "p", text: "It still took quite a bit of work, and I still paid attention to how I replied to people so I could keep my options open. But using these agents together saved me so much time and cut my effort by about 75%. Muse is the one I'd use again." },
       { type: "note", text: "[Optional: add a before-and-after listing photo.]" },
