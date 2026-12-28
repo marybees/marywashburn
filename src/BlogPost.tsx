@@ -42,9 +42,20 @@ const renderBlock = (block: Block, index: number) => {
     case "ul":
       return (
         <ul key={index} className="list-disc marker:text-terracotta pl-6 space-y-3 mb-6">
-          {block.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
+          {block.items.map((item) => {
+            const cut = item.indexOf(": ");
+            return (
+              <li key={item}>
+                {cut > 0 && cut < 40 ? (
+                  <>
+                    <strong>{item.slice(0, cut)}:</strong> {item.slice(cut + 2)}
+                  </>
+                ) : (
+                  item
+                )}
+              </li>
+            );
+          })}
         </ul>
       );
     case "ol":

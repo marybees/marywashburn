@@ -187,6 +187,76 @@ export const posts: Post[] = [
       { type: "p", text: "My husband and I have limited time to talk to each other. Our agent handled the monotonous, logistical things." },
       { type: "p", text: "That gave us back the time we did have to talk about stuff we really wanted to talk about, not which Christmas gifts to buy." },
       { type: "p", text: "It was all reliable and amazing. It's totally a life hack, and I highly recommend it." },
+      { type: "h2", text: "Can other AI agents shop for you?" },
+      { type: "p", text: "Yes. I've also used Muse and Claude to make retail purchases, and it worked pretty seamlessly." },
+      { type: "p", text: "Most of my other experiences were pretty seamless too. Instinct only has the edge for shopping because it removes the coordination between my husband and me. My Instinct talked to my husband's Instinct, and his Instinct talked to me." },
+      { type: "h2", text: "How to pay safely when an AI agent shops for you" },
+      { type: "p", text: "I used Link for all of my agent purchases. Link is Stripe's app for saving and paying with your cards." },
+      {
+        type: "ul",
+        items: [
+          "You approve every purchase: the agent asks first, and you OK the total.",
+          "One-time card: after you approve, the agent gets a card that works for that one purchase.",
+          "Your real card stays private: the agent and the store never see your card or bank details.",
+        ],
+      },
+      { type: "p", text: "I felt really protected using Link, and I'd highly recommend it." },
+      { type: "h2", text: "What's next" },
+      { type: "p", text: "I just invited my husband to talk to my Muse too, so we'll see how that goes in the future." },
+    ],
+  },
+  {
+    slug: "ai-agent-grocery-list",
+    title: "How an AI agent made our grocery list without us talking",
+    keyword: "AI agent for grocery lists",
+    description:
+      "How my husband and I use Instinct, an AI agent, to build one shared grocery list during the workday without texting back and forth.",
+    category: "Family",
+    tone: "dusty",
+    summary:
+      "I asked my Instinct to check with my husband's Instinct at 9 AM, and by noon I had one grocery list. We never had to talk about it.",
+    body: [
+      {
+        type: "summary",
+        text: "Instinct. My agent checks with my husband's agent for anything he wants to add, so I get one consolidated grocery list without interrupting his workday.",
+      },
+      { type: "p", text: "Grocery lists are one of those monotonous things that Instinct handles really well." },
+      { type: "p", text: "I don't want to coordinate with my husband during the workday. Getting him to add to a grocery list really quickly can be distracting." },
+      { type: "h2", text: "How I use an AI agent for our grocery list" },
+      { type: "ol", items: [
+        "Ask in the morning: at 9 AM, I asked my Instinct to check with my husband's Instinct if he wanted to add anything.",
+        "Give a deadline: it let him know I was going to the store at noon.",
+        "Shop from one list: by noon, I had a consolidated grocery list.",
+      ] },
+      { type: "note", text: "[Photo: the consolidated grocery list in Instinct.]" },
+      { type: "h2", text: "Why it works" },
+      { type: "p", text: "My husband and I never had to talk to each other about it. It's pretty seamless with coordinated tasks like that." },
+    ],
+  },
+  {
+    slug: "best-ai-agent-for-icloud-email",
+    title: "The best AI agent for iCloud email",
+    keyword: "AI agent for iCloud email",
+    description:
+      "I tried several AI agents with my custom-domain iCloud email. Instinct was the only one that could get in. Here's what I found, and what I'd use for Gmail.",
+    category: "Email",
+    tone: "terracotta",
+    summary:
+      "Instinct was the only AI agent I tried that could access my iCloud email, because it was the only one that got past the CAPTCHA.",
+    body: [
+      {
+        type: "summary",
+        text: "Instinct. It was the only AI agent I tried that could access my iCloud email. If you use Gmail, Claude's Google connectors are really great.",
+      },
+      { type: "p", text: "I have my own email address with my own domain, and it's hosted in iCloud. I wanted an AI agent that could help with it." },
+      { type: "note", text: "[Photo: Instinct connected to your iCloud email, with your address covered.]" },
+      { type: "h2", text: "Which AI agents can access iCloud email?" },
+      { type: "p", text: "No other agent I've tried was able to access my iCloud email. With those, I could only use my Gmail." },
+      { type: "p", text: "Instinct was the only one that was able to get past the CAPTCHA and into my iCloud email." },
+      { type: "h2", text: "The best AI agent for Gmail" },
+      { type: "p", text: "If you use Gmail, I'd say Claude's Google connectors are really great." },
+      { type: "h2", text: "My pick for iCloud email" },
+      { type: "p", text: "I want to use my own iCloud email, and Instinct is the clear winner there. I highly recommend it." },
     ],
   },
 ];
